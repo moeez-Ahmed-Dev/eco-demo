@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Eco Sphere Electrical – Licensed electricians in Dallas since 1998. 24/7 service. Call (972) 703-2867." />
+  <title>Eco Sphere Electrical | Dallas Electricians Since 1998</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #0A3D3C;
+      --primary-dark: #062928;
+      --accent: #10B981;
+      --accent-hover: #059669;
+      --gold: #F59E0B;
+      --cream: #F0FDFA;
+      --light: #F8FAFC;
+      --white: #ffffff;
+      --text: #1E293B;
+      --text-light: #64748B;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --shadow: 0 4px 20px rgba(10, 61, 60, 0.08);
+      --shadow-lg: 0 15px 40px rgba(10, 61, 60, 0.12);
+      --font: 'Inter', system-ui, sans-serif;
+      --max-width: 1200px;
+      --header-h: 90px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+    .section { padding: 90px 0; }
+    .text-center { text-align: center; }
+
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+    h1 { font-size: clamp(2.4rem, 5.5vw, 3.5rem); letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: 16px; }
+    h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .lead { font-size: 1.1rem; color: var(--text-light); max-width: 580px; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 100px;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #059669);
+      color: white;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.45);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.35);
+    }
+    .btn-secondary:hover {
+      border-color: white;
+      background: rgba(255,255,255,0.1);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #D97706);
+      color: white;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    }
+    .btn-gold:hover { transform: translateY(-3px); }
+    .btn-lg { padding: 16px 32px; font-size: 1rem; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.24s; }
+    .delay-3 { transition-delay: 0.36s; }
+    .delay-4 { transition-delay: 0.48s; }
+
+    .card-animate {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+    .card-animate:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(10, 61, 60, 0.14);
+    }
+
+    /* Navbar */
+    .header {
+      position: fixed;
+      top: 16px;
+      left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 64px;
+      background: rgba(10, 61, 60, 0.92);
+      backdrop-filter: blur(16px);
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 0 18px;
+      pointer-events: auto;
+    }
+    .header.scrolled .header-inner {
+      background: rgba(6, 41, 40, 0.97);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-weight: 700;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--accent), #059669);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    }
+    .logo-icon svg { width: 22px; height: 22px; color: white; }
+    .logo-text strong { display: block; font-size: 0.95rem; color: white; }
+    .logo-text span { font-size: 0.7rem; color: rgba(255,255,255,0.65); }
+    .nav { display: flex; gap: 4px; }
+    .nav-link {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 100px;
+      transition: all 0.25s;
+    }
+    .nav-link:hover { color: white; background: rgba(255,255,255,0.1); }
+    .header-cta { display: flex; align-items: center; gap: 12px; }
+    .header-phone { color: white; font-weight: 600; font-size: 0.9rem; display: none; }
+    .header-phone:hover { color: var(--gold); }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      border-radius: 50%;
+    }
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 90px;
+      left: 20px;
+      right: 20px;
+      background: rgba(10, 61, 60, 0.98);
+      backdrop-filter: blur(16px);
+      padding: 20px;
+      border-radius: 20px;
+      z-index: 999;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block;
+      padding: 14px 0;
+      color: rgba(255,255,255,0.9);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-nav .btn { width: 100%; margin-top: 16px; border-radius: 100px; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: 
+        radial-gradient(ellipse 80% 60% at 70% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 55%),
+        linear-gradient(160deg, #062928 0%, #0A3D3C 55%, #0F4F4D 100%);
+      padding-top: calc(var(--header-h) + 20px);
+      padding-bottom: 80px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      margin-bottom: 24px;
+    }
+    .location-badge svg { width: 16px; height: 16px; color: var(--gold); }
+    .hero h1 { color: white; margin-bottom: 20px; }
+    .hero h1 .highlight { color: var(--gold); }
+    .hero .lead { color: rgba(255,255,255,0.8); margin-bottom: 32px; max-width: 460px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 24px; }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+    }
+    .trust-item svg { width: 18px; height: 18px; color: var(--accent); }
+    .hero-image-wrapper {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1/1.05;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+      border: 4px solid rgba(255,255,255,0.1);
+    }
+    .hero-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Benefits */
+    .benefits { background: var(--cream); }
+    .benefits h2 { color: var(--primary); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .benefit-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(16, 185, 129, 0.12);
+    }
+    .benefit-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--accent);
+    }
+    .benefit-icon svg { width: 24px; height: 24px; }
+    .benefit-card h3 { color: var(--primary); }
+    .benefit-card p { color: var(--text-light); font-size: 0.95rem; margin-top: 8px; }
+
+    /* Services */
+    .services { background: white; }
+    .services h2 { color: var(--primary); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 50px;
+    }
+    .service-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      box-shadow: var(--shadow);
+    }
+    .service-img {
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-card:hover .service-img { transform: scale(1.07); }
+    .service-body { padding: 28px; }
+    .service-body h3 { color: var(--primary); }
+    .service-body p { color: var(--text-light); margin-bottom: 16px; }
+    .service-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+    .service-list li svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--primary-dark);
+      color: white;
+      padding: 90px 0;
+    }
+    .testimonials h2 { color: white; }
+    .testimonials .lead { color: rgba(255,255,255,0.75); margin: 0 auto; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+    }
+    .testimonial-card .stars { color: var(--gold); margin-bottom: 14px; font-size: 1.1rem; }
+    .testimonial-card p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+    .author-info strong { display: block; color: white; font-size: 0.95rem; }
+    .author-info span { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+    /* Areas */
+    .areas { background: var(--cream); }
+    .areas h2 { color: var(--primary); }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .area-chip {
+      background: white;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 100px;
+      padding: 14px 20px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--primary);
+      transition: all 0.3s ease;
+    }
+    .area-chip:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* FAQ */
+    .faq { background: white; }
+    .faq h2 { color: var(--primary); }
+    .faq-list { max-width: 800px; margin: 40px auto 0; }
+    .faq-item {
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 18px 22px;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--light);
+    }
+    .faq-question:hover { background: #E0F2F1; }
+    .faq-question span { font-size: 1.3rem; color: var(--accent); }
+    .faq-answer {
+      padding: 0 22px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      color: var(--text-light);
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 22px 18px;
+    }
+
+    /* CTA */
+    .cta-section { background: var(--cream); padding: 90px 0; }
+    .cta-box {
+      background: var(--primary-dark);
+      border-radius: var(--radius-xl);
+      padding: 60px 40px;
+      text-align: center;
+      color: white;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .cta-box h2 { color: white; margin-bottom: 14px; }
+    .cta-box p { color: rgba(255,255,255,0.8); margin-bottom: 28px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+    /* Footer */
+    .footer {
+      background: #041F1E;
+      color: rgba(255,255,255,0.65);
+      padding: 70px 0 30px;
+      border-top: 4px solid var(--accent);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .logo { color: white; margin-bottom: 16px; }
+    .footer-brand p { max-width: 280px; font-size: 0.95rem; }
+    .footer h4 { color: white; font-size: 1rem; margin-bottom: 16px; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .menu-toggle { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-content { max-width: 100%; }
+      .hero .lead { margin-left: auto; margin-right: auto; }
+      .hero-actions, .hero-trust { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-image-wrapper { max-width: 360px; margin: 0 auto; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 640px) {
+      .section, .testimonials, .cta-section { padding: 70px 0; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .benefits-grid, .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .header-cta .btn { display: none; }
+      .logo-text span { display: none; }
+    }
+    @media (min-width: 768px) {
+      .header-phone { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#home" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="logo-text">
+          <strong>Eco Sphere</strong>
+          <span>Electrical</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#why-us" class="nav-link">Why Us</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#areas" class="nav-link">Areas</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a href="tel:9727032867" class="header-phone">(972) 703-2867</a>
+        <a href="tel:9727032867" class="btn btn-gold">Call Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#services">Services</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:9727032867" class="btn btn-primary">Call (972) 703-2867</a>
+  </div>
+
+  <!-- Hero - New Image -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="location-badge fade-up">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            11300 Newkirk St, Dallas, TX 75229
+          </div>
+          <h1 class="fade-up delay-1">
+            Every Power Episode<br>
+            <span class="highlight">Is A Priority</span>
+          </h1>
+          <p class="lead fade-up delay-2">
+            Eco Sphere Electrical is not like the average company. Our licensed electricians respond immediately — day or night — for wiring, outlets, panels, and more.
+          </p>
+          <div class="hero-actions fade-up delay-3">
+            <a href="tel:9727032867" class="btn btn-primary btn-lg">Call Now</a>
+            <a href="#services" class="btn btn-secondary btn-lg">Our Services</a>
+          </div>
+          <div class="hero-trust fade-up delay-4">
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Licensed
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              24/7 Response
+            </div>
+            <div class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+              Since 1998
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual fade-up delay-2">
+          <div class="hero-image-wrapper">
+            <!-- Fresh electrical image -->
+            <img src="premium_photo-1661911309991-cc81afcce97d.avif"
+                 alt="Professional electrician working on electrical system" loading="eager" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="section benefits" id="why-us">
+    <div class="container">
+      <div class="text-center fade-up">
+        <span class="section-label">Why Choose Us</span>
+        <h2>Not Your Average Electrical Company</h2>
+        <p class="lead" style="margin:0 auto;">What really makes the difference is the regard every client enjoys every time.</p>
+      </div>
+      <div class="benefits-grid">
+        <article class="benefit-card card-animate fade-up">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <h3>24/7 Immediate Response</h3>
+          <p>We don’t care what time you call. Our licensed electricians are enroute immediately.</p>
+        </article>
+        <article class="benefit-card card-animate fade-up delay-1">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Established Since 1998</h3>
+          <p>Over 25 years of trusted service across Dallas County.</p>
+        </article>
+        <article class="benefit-card card-animate fade-up delay-2">
+          <div class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <h3>Dallas County Coverage</h3>
+          <p>Proudly established in Dallas to serve the entire county with ease.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services - Fresh Images -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="text-center fade-up">
+        <span class="section-label">Our Services</span>
+        <h2>Complete Electrical Solutions</h2>
+        <p class="lead" style="margin:0 auto;">From everyday repairs to major upgrades — clients trust us with everything.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card card-animate fade-up">
+          <img class="service-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85" alt="Electrical panel and lighting" loading="lazy" />
+          <div class="service-body">
+            <h3>Panel Upgrades & Breakers</h3>
+            <p>Safe panel upgrades and circuit breaker replacement by licensed professionals.</p>
+            <ul class="service-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Panel Upgrades</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Circuit Breaker Replacement</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Safety Inspections</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card card-animate fade-up delay-1">
+          <img class="service-img" src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=900&q=85" alt="Electrical tools and wiring" loading="lazy" />
+          <div class="service-body">
+            <h3>Lighting & Fixtures</h3>
+            <p>Beautiful light fixture installation and reliable switch repairs.</p>
+            <ul class="service-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Light Fixture Installation</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Light Switch Repair</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Indoor & Outdoor Lighting</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service-card card-animate fade-up delay-2">
+          <img class="service-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=900&q=85" alt="Electrical wiring work" loading="lazy" />
+          <div class="service-body">
+            <h3>Wiring & Outlets</h3>
+            <p>Professional electrical wiring, outlet repair, and system upgrades.</p>
+            <ul class="service-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Outlet Repair & Installation</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Electrical Wiring</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> GFCI Upgrades</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="text-center fade-up">
+        <span class="section-label">Client Stories</span>
+        <h2>What Dallas Homeowners Say</h2>
+        <p class="lead">Real feedback from customers who trust Eco Sphere Electrical.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card card-animate fade-up">
+          <div class="stars">★★★★★</div>
+          <p>“They arrived the same night my breaker kept tripping. Professional, clean, and explained everything clearly.”</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JM</div>
+            <div class="author-info">
+              <strong>James M.</strong>
+              <span>North Dallas</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card-animate fade-up delay-1">
+          <div class="stars">★★★★★</div>
+          <p>“Needed new lighting and outlet upgrades. The team was on time and the work looks excellent.”</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SR</div>
+            <div class="author-info">
+              <strong>Sarah R.</strong>
+              <span>Dallas, TX</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card-animate fade-up delay-2">
+          <div class="stars">★★★★★</div>
+          <p>“Called at 10pm for an emergency. They showed up fast and fixed it the same night. True 24/7 service.”</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">DK</div>
+            <div class="author-info">
+              <strong>David K.</strong>
+              <span>Dallas County</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Areas -->
+  <section class="section areas" id="areas">
+    <div class="container">
+      <div class="text-center fade-up">
+        <span class="section-label">Where We Work</span>
+        <h2>Proudly Serving Dallas County</h2>
+        <p class="lead" style="margin:0 auto;">Fast response across these communities and surrounding areas.</p>
+      </div>
+      <div class="areas-grid fade-up delay-1">
+        <div class="area-chip">Dallas</div>
+        <div class="area-chip">North Dallas</div>
+        <div class="area-chip">Richardson</div>
+        <div class="area-chip">Plano</div>
+        <div class="area-chip">Garland</div>
+        <div class="area-chip">Mesquite</div>
+        <div class="area-chip">Irving</div>
+        <div class="area-chip">Carrollton</div>
+        <div class="area-chip">Addison</div>
+        <div class="area-chip">Farmers Branch</div>
+        <div class="area-chip">University Park</div>
+        <div class="area-chip">Highland Park</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container">
+      <div class="text-center fade-up">
+        <span class="section-label">Questions</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item fade-up">
+          <button class="faq-question">Do you offer 24/7 emergency service? <span>+</span></button>
+          <div class="faq-answer">Yes. You can contact us at any hour. Our licensed electricians respond immediately for urgent electrical issues across Dallas County.</div>
+        </div>
+        <div class="faq-item fade-up delay-1">
+          <button class="faq-question">What areas do you serve? <span>+</span></button>
+          <div class="faq-answer">We are based in Dallas and proudly serve the entire Dallas County area including North Dallas, Richardson, Plano, Garland, Irving, and surrounding communities.</div>
+        </div>
+        <div class="faq-item fade-up delay-2">
+          <button class="faq-question">Are your electricians licensed? <span>+</span></button>
+          <div class="faq-answer">Absolutely. All work is performed by licensed electricians with years of experience in residential and commercial electrical systems.</div>
+        </div>
+        <div class="faq-item fade-up delay-3">
+          <button class="faq-question">How quickly can you respond? <span>+</span></button>
+          <div class="faq-answer">We prioritize every call. In most cases we can dispatch a technician the same day — often within a few hours for emergencies.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-box fade-up">
+        <span class="section-label">Get Started</span>
+        <h2>Need an Electrician Today?</h2>
+        <p>Every power episode is a priority. Call Eco Sphere Electrical now for fast, professional service.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center;">
+          <a href="tel:9727032867" class="btn btn-primary btn-lg">Call (972) 703-2867</a>
+          <a href="mailto:Service@EcoSphereElectrical.com" class="btn btn-gold btn-lg">Email Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="logo-text">
+              <strong>Eco Sphere</strong>
+              <span>Electrical</span>
+            </div>
+          </a>
+          <p>Every power episode is a priority. Licensed electricians serving Dallas County since 1998.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#areas">Service Areas</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:9727032867">(972) 703-2867</a></li>
+            <li><a href="mailto:Service@EcoSphereElectrical.com">Service@EcoSphereElectrical.com</a></li>
+            <li>11300 Newkirk St</li>
+            <li>Dallas, TX 75229</li>
+            <li style="margin-top:12px;">Available 24/7 • Est. 1998</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Eco Sphere Electrical. All Rights Reserved.</span>
+        <span>Serving Dallas County, Texas</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => mobileNav.classList.remove('open'));
+    });
+
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>
